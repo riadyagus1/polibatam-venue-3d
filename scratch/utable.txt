@@ -1,0 +1,27 @@
+function UTable({ x0, x1, zb, ze, tw = 0.7, chairs = true }) {
+  const L = x1 - x0
+  const arm = ze - zb
+  const nx = Math.floor(L / 0.6)
+  const nz = Math.floor((arm - tw) / 0.6)
+  return (
+    <group>
+      <Box pos={[(x0 + x1) / 2, 0.38, zb]} size={[L, 0.76, tw]} color="#fafafa" />
+      <Box pos={[x0 + tw / 2, 0.38, zb + arm / 2 + tw / 2]} size={[tw, 0.76, arm - tw]} color="#fafafa" />
+      <Box pos={[x1 - tw / 2, 0.38, zb + arm / 2 + tw / 2]} size={[tw, 0.76, arm - tw]} color="#fafafa" />
+      {chairs && (
+        <>
+          {Array.from({ length: nx }).map((_, i) => (
+            <MeetingChair key={'b' + i} x={x0 + (L / nx) * (i + 0.5)} z={zb - tw / 2 - 0.4} face={Math.PI} />
+          ))}
+          {Array.from({ length: nz }).map((_, i) => (
+            <group key={'a' + i}>
+              <MeetingChair x={x0 - 0.42} z={zb + tw + 0.3 + i * 0.6} face={-Math.PI / 2} />
+              <MeetingChair x={x1 + 0.42} z={zb + tw + 0.3 + i * 0.6} face={Math.PI / 2} />
+            </group>
+          ))}
+        </>
+      )}
+    </group>
+  )
+}
+

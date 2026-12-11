@@ -1,0 +1,13 @@
+function Gantry({ x, text }) {
+  return (
+    <group>
+      {[12.2, 15.8].map((z) => <Box key={z} pos={[x, 2.2, z]} size={[0.2, 4.4, 0.2]} color={COLORS.toscaDark} />)}
+      <Box pos={[x, 4.0, 14]} size={[0.32, 0.7, 3.8]} color={COLORS.tosca} />
+      {[1, -1].map((s) => (
+        <Panel key={s} pos={[x + s * 0.17, 4.0, 14]} rotY={s * Math.PI / 2} size={[3.6, 0.6]} transparent
+          map={labelTexture(text, { w: 1024, h: 160, font: '700 44px Arial', fg: '#06191a', align: 'left' })} />
+      ))}
+    </group>
+  )
+}
+

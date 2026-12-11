@@ -1,0 +1,353 @@
+
+// ---------------- Lantai ----------------
+function Floors() {
+  const flat = [-Math.PI / 2, 0, 0]
+  return (
+    <group>
+      <Box pos={[-6, -0.2, 2]} size={[66, 0.4, 30]} color="#c9c1ac" />
+      {/* Koridor Prefunction */}
+      <Panel pos={[-6, 0.004, 14]} rot={flat} size={[64, 4]} map={marbleCream(22, 1.4)} rough={0.3} />
+      <Panel pos={[-6, 0.009, 14.2]} rot={flat} size={[64, 2.7]} map={marbleGreen(26, 1.2)} rough={0.28} />
+      {/* Interactive lounge */}
+      <Panel pos={[-32.5, 0.004, 4]} rot={flat} size={[11, 16]} map={marbleGreen(4.5, 6.5)} rough={0.28} />
+      <mesh position={[-32.5, 0.01, 4.5]} rotation={flat} scale={[4.6, 3.8, 1]}>
+        <circleGeometry args={[1, 48]} />
+        <meshStandardMaterial map={marbleCream(2, 2)} roughness={0.3} />
+      </mesh>
+      {/* Toilet umum */}
+      <Panel pos={[-32.5, 0.004, -8]} rot={flat} size={[11, 8]} map={terrazzo(4, 3)} rough={0.4} />
+      {/* Ruang di ujung hall */}
+      <Panel pos={[-23.5, 0.004, 9.25]} rot={flat} size={[7, 5.5]} map={marbleCream(3, 2.4)} rough={0.3} />
+      <Panel pos={[-23.5, 0.004, 2.5]} rot={flat} size={[7, 8]} map={marbleCream(3, 3.2)} rough={0.3} />
+      <Panel pos={[-23.5, 0.004, -5.25]} rot={flat} size={[7, 7.5]} map={marbleCream(3, 3)} rough={0.3} />
+      <Panel pos={[-23.5, 0.006, -10.5]} rot={flat} size={[7, 3]} map={terrazzo(3, 1.3)} rough={0.4} />
+      {/* Ujung timur */}
+      <Panel pos={[23, 0.004, 6.5]} rot={flat} size={[6, 11]} color="#5d636c" rough={0.95} />
+      <Panel pos={[23, 0.004, -5.5]} rot={flat} size={[6, 13]} map={marbleCream(3, 6)} rough={0.4} />
+    </group>
+  )
+}
+
+// ---------------- Dinding ----------------
+function Walls() {
+  return (
+    <group>
+      {/* Selubung luar */}
+      <Slab x0={-38.15} x1={-37.85} z0={-12.15} z1={12} y1={HR} color={WALL} />
+      <Slab x0={-38.15} x1={-37.85} z0={12} z1={16.15} y1={HC} color={WALL} />
+      <Slab x0={-38.15} x1={-19.85} z0={-12.15} z1={-11.85} y1={HR} color={WALL} />
+      <Slab x0={-38.15} x1={26.15} z0={15.85} z1={16.15} y1={HC} color={WALL} />
+      <Slab x0={25.85} x1={26.15} z0={-12.15} z1={16} y1={HC} color={WALL} />
+      <Slab x0={19.85} x1={26.15} z0={-12.15} z1={-11.85} y1={HC} color={WALL} />
+      {/* Koridor sisi utara di luar hall */}
+      <Slab x0={-27.15} x1={-19.85} z0={11.85} z1={12.15} y1={HC} color={WALL} />
+      <Slab x0={19.85} x1={26.15} z0={11.85} z1={12.15} y1={HC} color={WALL} />
+      <Slab x0={19.85} x1={26.15} z0={0.85} z1={1.15} y1={HC} color={WALL} />
+      {/* Toilet umum & ruang ujung hall */}
+      <Slab x0={-38} x1={-27} z0={-4.15} z1={-3.85} y1={HR} color={WALL} />
+      <Slab x0={-27.15} x1={-26.85} z0={-12} z1={12} y1={HR} color={WALL} />
+      {[6.5, -1.5, -9].map((z) => <Slab key={z} x0={-27} x1={-19.85} z0={z - 0.1} z1={z + 0.1} y1={HR} color={WALL} />)}
+
+      {/* Dekor koridor - dinding utara (menghadap hall) */}
+      <Panel pos={[-0.5, 1.45, 12.16]} size={[53, 2.9]} map={fabricWall(36, 2)} />
+      <Box pos={[-0.5, 3.125, 12.32]} size={[53, 0.45, 0.32]} color={COLORS.tosca} />
+      <Box pos={[-0.5, 3.42, 12.24]} size={[53, 0.04, 0.16]} color="#ffe1a6" emissive="#ffd48a" emissiveIntensity={2} />
+      <Panel pos={[-0.5, 4.0, 12.16]} size={[53, 1.2]} map={slats(26, 1)} />
+      {PILASTERS.map((x) => (
+        <Box key={x} pos={[x, 1.5, 12.38]} size={[0.5, 3.0, 0.4]} color="#e3ddd0" map={marbleWhite(1, 2)} rough={0.35} />
+      ))}
+      {[-12, -4, 4, 12].map((x) => (
+        <group key={x}>
+          <Box pos={[x, 1.45, 12.2]} size={[2.6, 2.8, 0.06]} color="#5a3820" />
+          <Panel pos={[x, 1.45, 12.24]} size={[2.4, 2.6]} map={lattice()} />
+        </group>
+      ))}
+      {GATES.map((x, i) => (
+        <group key={x}>
+          <Box pos={[x, 1.5, 12.24]} size={[2.5, 3.0, 0.1]} color="#5a3820" />
+          <Panel pos={[x, 1.4, 12.3]} size={[2.0, 2.7]} map={carvedDoor()} rough={0.6} />
+          {[-0.07, 0.07].map((d) => <Box key={d} pos={[x + d, 1.3, 12.34]} size={[0.025, 0.8, 0.03]} color="#d0d3d8" metal={0.8} />)}
+          <Panel pos={[x, 3.125, 12.5]} size={[1.4, 0.34]} map={labelTexture(`GATE ${i + 1}`, { w: 512, h: 128, font: '800 80px "Segoe UI", Arial', fg: '#08201f' })} transparent />
+        </group>
+      ))}
+
+      {/* Dekor koridor - dinding selatan (fasad lengkung, kaca) */}
+      <Panel pos={[-6, 1.45, 15.84]} rotY={Math.PI} size={[64, 2.9]} map={fabricWall(42, 2)} />
+      <Box pos={[-6, 3.125, 15.68]} size={[64, 0.45, 0.32]} color={COLORS.tosca} />
+      <Panel pos={[-6, 4.0, 15.84]} rotY={Math.PI} size={[64, 1.2]} map={slats(32, 1)} />
+      {[-34, -26, -18, -10, -2, 6, 14, 22].map((x) => (
+        <Box key={x} pos={[x, 1.5, 15.8]} size={[3.2, 2.0, 0.05]} color="#2b4a66" metal={0.6} rough={0.1} opacity={0.75} />
+      ))}
+      {/* Pilar marmer di area lounge */}
+      {[-37, -27.4].map((x) => (
+        <Box key={x} pos={[x, 1.9, 12]} size={[0.7, 3.8, 0.7]} color="#d9d2c0" map={marbleWhite(1, 2.5)} rough={0.4} />
+      ))}
+      {/* Pintu ruang operasional */}
+      <GreyDoor pos={[22.5, 0, 12.24]} rotY={0} />
+      <Plaque pos={[24.2, 1.5, 12.2]} text={'R. Operator'} />
+      <GreyDoor pos={[24.5, 0, 12.24]} rotY={0} />
+      <Plaque pos={[19.4, 1.5, 12.2]} text={'Storage'} w={0.45} />
+      <Plaque pos={[-25.2, 1.5, 12.2]} text={'Coworking'} w={0.55} />
+
+      {/* Pintu ruang di ujung hall (menghadap lounge) */}
+      {[[9.5, 'Coworking'], [4.5, 'Meeting\nRoom 2'], [0.5, 'Meeting\nRoom 1'], [-2.8, 'VIP Lounge\n& Music']].map(([z, txt]) => (
+        <group key={z}>
+          <GreyDoor pos={[-27.14, 0, z]} rotY={-Math.PI / 2} />
+          <Plaque pos={[-27.18, 1.5, z + 0.95]} rotY={-Math.PI / 2} text={txt} w={0.5} />
+        </group>
+      ))}
+      <Plaque pos={[-31.2, 1.5, -3.8]} text={'Toilet'} w={0.4} />
+      <Hydrant pos={[-37.6, 0, 8]} rotY={Math.PI / 2} />
+
+      {/* Dinding dalam ruang */}
+      <Panel pos={[-37.84, 1.9, 4]} rotY={Math.PI / 2} size={[16, 3.8]} map={fabricWall(10, 2.6)} />
+      <Panel pos={[-32.5, 1.9, -3.82]} size={[11, 3.8]} map={fabricWall(7, 2.6)} />
+      <Panel pos={[-20.17, 1.8, 2.5]} rotY={-Math.PI / 2} size={[8, 3.6]} map={fabricWall(5, 2.4)} />
+      {[-0.8, 1.7, 3.4, 5.4].map((z) => <Panel key={z} pos={[-20.19, 1.9, z]} rotY={-Math.PI / 2} size={[0.9, 3.2]} map={tumpalPanel()} />)}
+      <Panel pos={[-20.17, 1.8, -5.25]} rotY={-Math.PI / 2} size={[7.5, 3.6]} map={fabricWall(5, 2.4)} />
+      <Panel pos={[-20.17, 1.8, 9.25]} rotY={-Math.PI / 2} size={[5.5, 3.6]} map={fabricWall(4, 2.4)} />
+      <Panel pos={[-26.83, 1.8, 2.5]} rotY={Math.PI / 2} size={[8, 3.6]} map={fabricWall(5, 2.4)} />
+      <Panel pos={[-26.83, 1.8, -5.25]} rotY={Math.PI / 2} size={[7.5, 3.6]} map={fabricWall(5, 2.4)} />
+      <Panel pos={[-26.83, 1.8, 9.25]} rotY={Math.PI / 2} size={[5.5, 3.6]} map={fabricWall(4, 2.4)} />
+    </group>
+  )
+}
+
+function MeetingWalls({ combined }) {
+  // Partisi lipat meeting: sejajar sumbu x dunia (memisahkan Meeting 1 & 2)
+  return (
+    <group position={[-27, 0, 2.5]} rotation={[0, Math.PI / 2, 0]}>
+      <FoldingPartition x={0} z0={0} length={7} dir={1} open={combined} h={3.6} t={0.2} />
+    </group>
+  )
+}
+
+// ---------------- Koridor (props) ----------------
+function CorridorProps() {
+  return (
+    <group>
+      <Gantry x={-24} text={'• Interactive Area   • Meeting Room   • Gallery\n• VIP Lounge & Music Studio   • Common Coworking Area   • Toilet'} />
+      <Gantry x={17.6} text={'• Prefunction Area   • R. Operator\n• Hall 1, 2 & 3   • Storage & Toilet'} />
+      {/* Photo booth backdrop (dinding selatan koridor) */}
+      <Box pos={[-14.5, 0.12, 15.0]} size={[3.4, 0.24, 1.7]} color="#e9dfc7" map={woodPlank(1, 1, '#d8c7a4')} />
+      <Box pos={[-14.5, 1.75, 15.78]} size={[3.3, 3.0, 0.06]} color="#5a3b2a" />
+      <Panel pos={[-14.5, 1.75, 15.73]} rotY={Math.PI} size={[3.1, 2.9]} map={backdropTexture()} />
+      <Box pos={[-12.9, 0.84, 14.6]} size={[0.5, 1.2, 0.5]} color="#1f3a6e" />
+      <Box pos={[-14.7, 0.66, 14.4]} size={[1.4, 0.1, 0.5]} color={COLORS.tosca} />
+      {[-0.55, 0.55].map((d) => <Box key={d} pos={[-14.7 + d, 0.45, 14.4]} size={[0.05, 0.42, 0.4]} color="#c8a46a" />)}
+      <Plant pos={[-16.4, 0.24, 14.8]} s={0.7} />
+      {/* Pouf & tanaman koridor */}
+      {[[-5, 14.2], [11, 14.0]].map(([x, z]) => (
+        <group key={x}>
+          <Pouf pos={[x, 0, z]} color={COLORS.gray} r={0.4} sx={1.3} />
+          <Pouf pos={[x + 0.7, 0, z - 0.5]} color={COLORS.mustard} r={0.38} sx={1.2} />
+          <Pouf pos={[x + 0.8, 0, z + 0.4]} color={COLORS.tosca} r={0.36} sx={1.1} />
+        </group>
+      ))}
+      <Pouf pos={[-9, 0, 13.6]} color="#2f3b45" r={0.36} sx={1.3} />
+      <Pouf pos={[-8.2, 0, 14.4]} color={COLORS.tosca} r={0.34} sx={1.1} />
+      <Pouf pos={[2, 0, 13.6]} color="#2f3b45" r={0.36} sx={1.3} />
+      <Pouf pos={[2.8, 0, 14.4]} color={COLORS.mustard} r={0.34} sx={1.1} />
+      <Plant pos={[3.5, 0, 15.4]} s={1.15} pot="#f2f0ea" />
+      <Plant pos={[15.5, 0, 15.3]} s={1.0} />
+      <Plant pos={[-20, 0, 15.3]} s={1.0} />
+      <Plant pos={[-30, 0, 15.3]} s={1.0} />
+    </group>
+  )
+}
+
+// ---------------- Interactive Lounge ----------------
+function LoungeCeiling() {
+  const mode = useStore((s) => s.mode)
+  const op = mode === 'pov' ? 1 : 0.22
+  const shape = useMemo(() => {
+    const w = 9, d = 5.6, r = 1.8
+    const s = new THREE.Shape()
+    s.moveTo(-w / 2 + r, -d / 2); s.lineTo(w / 2 - r, -d / 2); s.quadraticCurveTo(w / 2, -d / 2, w / 2, -d / 2 + r)
+    s.lineTo(w / 2, d / 2 - r); s.quadraticCurveTo(w / 2, d / 2, w / 2 - r, d / 2); s.lineTo(-w / 2 + r, d / 2)
+    s.quadraticCurveTo(-w / 2, d / 2, -w / 2, d / 2 - r); s.lineTo(-w / 2, -d / 2 + r); s.quadraticCurveTo(-w / 2, -d / 2, -w / 2 + r, -d / 2)
+    return s
+  }, [])
+  return (
+    <group position={[0, 3.05, 0]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <extrudeGeometry args={[shape, { depth: 0.16, bevelEnabled: false }]} />
+        <meshStandardMaterial color="#0e0e10" transparent opacity={op} />
+      </mesh>
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.001, 0]}>
+        <shapeGeometry args={[shape]} />
+        <meshStandardMaterial map={woodPlank(2, 1.2, '#a9683a')} transparent opacity={op} />
+      </mesh>
+      {[[-1.8, -0.8], [0, 0.6], [1.9, -0.6], [0.2, -1.2]].map(([x, z], i) => (
+        <group key={i} position={[x, 0, z]}>
+          <Cyl pos={[0, 0.2, 0]} r={0.006} h={0.5} color="#222" seg={4} />
+          <Cyl pos={[0, -0.28, 0]} r={0.3} rTop={0.07} h={0.3} color="#e8d9b0" opacity={op} />
+          <Sphere pos={[0, -0.36, 0]} r={0.08} color="#fff" emissive="#ffe3a8" emissiveIntensity={2.5} />
+        </group>
+      ))}
+    </group>
+  )
+}
+
+function Lounge() {
+  const c = [-32.5, 4.5]
+  return (
+    <group>
+      <group position={[c[0], 0, c[1]]}><LoungeCeiling /></group>
+      {[[-1.7, -1.5, '#3fb6ae'], [-0.8, -2.2, '#e0a43a'], [0.5, -1.7, '#2f3b45'], [1.3, -0.9, '#7fc8c0'], [-0.9, 0.1, '#7fc8c0'], [0.7, 0.5, '#e0a43a'], [2.2, 0.4, '#2f3b45']].map(([dx, dz, col], i) => (
+        <Pouf key={i} pos={[c[0] + dx, 0, c[1] + dz]} color={col} r={0.38} sx={1.2} />
+      ))}
+      <RoundTable pos={[c[0] - 0.5, 0, c[1] + 1.1]} r={0.5} />
+      <RoundTable pos={[c[0] + 2.3, 0, c[1] - 1.1]} r={0.45} />
+      <TV pos={[c[0] + 0.5, 0, -3.5]} rotY={0} w={1.5} />
+      <Plant pos={[-37.2, 0, -3.2]} s={1.2} />
+      <Plant pos={[-27.8, 0, -3.2]} s={1.1} />
+      <Plant pos={[-37.2, 0, 11.2]} s={1.0} />
+      {[0, 0.55].map((d) => (
+        <Box key={d} pos={[c[0] - 3 + d, 0.95, c[1] - 1 - d * 0.3]} rot={[0, 0.3, 0]} size={[0.5, 1.9, 0.04]} color="#efe9dc" />
+      ))}
+    </group>
+  )
+}
+
+// ---------------- Toilet umum ----------------
+function PublicToilet() {
+  return (
+    <group>
+      {[-36, -34.4, -32.8, -31.2].map((x) => (
+        <group key={x}>
+          <Box pos={[x, 0.95, -9.6]} size={[1.5, 1.9, 0.04]} color="#6b4a36" />
+          <Box pos={[x + 0.74, 0.95, -10.8]} size={[0.04, 1.9, 2.4]} color="#6b4a36" />
+          <Box pos={[x, 0.2, -11.3]} size={[0.38, 0.4, 0.55]} color="#fafafa" />
+        </group>
+      ))}
+      <Box pos={[-37.4, 0.82, -6.5]} size={[0.6, 0.06, 4]} color="#c9c6bf" />
+      <Box pos={[-37.4, 0.4, -6.5]} size={[0.5, 0.8, 3.8]} color="#cdbb9a" />
+      {[-5.5, -6.8, -8.1].map((z) => <Box key={z} pos={[-37.78, 1.7, z]} size={[0.04, 1.2, 0.7]} color="#111" metal={0.7} rough={0.1} />)}
+    </group>
+  )
+}
+
+// ---------------- Meeting Room (bingkai lokal: pintu z=0, belakang z=7; x 0..8) ----------------
+function Meeting({ combined }) {
+  return (
+    <group position={[-27, 0, 6.5]} rotation={[0, Math.PI / 2, 0]}>
+      {combined ? (
+        <>
+          <UTable x0={1.0} x1={7.0} zb={2.2} ze={5.4} />
+          <TV pos={[2.5, 0, 6.5]} rotY={Math.PI} w={1.45} />
+          <TV pos={[5.5, 0, 6.5]} rotY={Math.PI} w={1.45} />
+        </>
+      ) : (
+        <>
+          <UTable x0={0.8} x1={3.2} zb={2.4} ze={5.4} />
+          <UTable x0={4.8} x1={7.2} zb={2.4} ze={5.4} />
+          <TV pos={[2, 0, 6.5]} rotY={Math.PI} w={1.3} />
+          <TV pos={[6, 0, 6.5]} rotY={Math.PI} w={1.3} />
+        </>
+      )}
+    </group>
+  )
+}
+
+// ---------------- VIP Lounge & Music Studio (bingkai lokal: x 0..7.5, z 0..7) ----------------
+function VipLounge() {
+  return (
+    <group>
+      <group position={[-27, 0, -1.5]} rotation={[0, Math.PI / 2, 0]}>
+        <Sofa3 pos={[2.2, 0, 6.2]} rotY={0} color={COLORS.tosca} />
+        <Armchair pos={[0.7, 0, 5.0]} rotY={-Math.PI / 2 - 0.25} color={COLORS.mustard} />
+        <Armchair pos={[3.8, 0, 5.0]} rotY={Math.PI / 2 + 0.25} color={COLORS.mustard} />
+        <RoundTable pos={[2.2, 0, 3.9]} r={0.5} h={0.42} top="#b9a78a" />
+        <RoundTable pos={[2.9, 0, 3.3]} r={0.38} h={0.36} top="#6b7078" />
+        <Plant pos={[0.4, 0, 6.5]} s={1.0} />
+        <Plant pos={[4.0, 0, 6.5]} s={1.0} />
+        {[1.4, 3.0].map((x) => <Box key={x} pos={[x, 2.1, 6.96]} size={[0.8, 1.0, 0.04]} color="#c89a63" />)}
+        {/* Music studio */}
+        <Drum pos={[6.0, 0, 5.2]} />
+        <Box pos={[5.0, 0.9, 3.2]} size={[1.3, 0.06, 0.3]} color="#111" />
+        <Box pos={[5.0, 0.935, 3.26]} size={[1.1, 0.01, 0.12]} color="#f4f4f4" />
+        {[-0.5, 0.5].map((d) => <Box key={d} pos={[5.0 + d, 0.45, 3.2]} size={[0.04, 0.9, 0.04]} color="#111" rot={[0, 0, d * 0.5]} />)}
+        <Box pos={[7.0, 0.3, 6.5]} size={[0.62, 0.6, 0.32]} color="#101010" />
+        <Box pos={[7.0, 0.3, 6.33]} size={[0.5, 0.45, 0.01]} color="#2a2a2a" />
+        <Guitar pos={[6.3, 0, 6.65]} body="#1f7a3a" />
+        <Guitar pos={[5.8, 0, 6.7]} body="#e3c58b" acoustic />
+        <Cyl pos={[4.4, 0.85, 4.8]} r={0.012} h={1.7} color="#111" seg={6} />
+        <Box pos={[3.2, 0.4, 0.5]} size={[0.5, 0.8, 1.6]} color="#cdbb9a" />
+      </group>
+      {/* Toilet VIP */}
+      <Box pos={[-23.5, 0.2, -11.4]} size={[0.38, 0.4, 0.55]} color="#fafafa" />
+      <Box pos={[-23.5, 0.55, -11.7]} size={[0.38, 0.3, 0.16]} color="#fafafa" />
+      <Box pos={[-26.4, 0.82, -10.2]} size={[0.5, 0.06, 0.6]} color="#c9c6bf" />
+    </group>
+  )
+}
+
+// ---------------- Coworking (bingkai lokal: x 0..5.5, z 0..7) ----------------
+function Coworking() {
+  return (
+    <group position={[-27, 0, 12]} rotation={[0, Math.PI / 2, 0]}>
+      <Box pos={[2.75, 0.74, 6.65]} size={[5.2, 0.04, 0.7]} color="#d9c9ad" />
+      <Box pos={[5.1, 0.74, 3.6]} size={[0.7, 0.04, 4.8]} color="#d9c9ad" />
+      <Box pos={[2.75, 1.5, 6.88]} size={[5.2, 0.04, 0.22]} color="#d9c9ad" />
+      {[0.9, 1.9, 2.9, 3.9].map((x) => <ErgoChair key={x} pos={[x, 0, 5.8]} face={Math.PI} />)}
+      {[2.2, 3.4, 4.6].map((z) => <ErgoChair key={z} pos={[4.2, 0, z]} face={-Math.PI / 2} />)}
+      {[1.2, 3.2].map((x) => <Laptop key={x} pos={[x, 0.76, 6.5]} rotY={Math.PI} />)}
+      <Laptop pos={[5.0, 0.76, 3.0]} rotY={-Math.PI / 2} />
+      <Plant pos={[0.5, 0, 0.6]} s={0.8} />
+    </group>
+  )
+}
+
+// ---------------- Ruang Operasional & Storage ----------------
+function Ops() {
+  return (
+    <group>
+      <Box pos={[22.0, 0.74, 6.5]} size={[0.9, 0.05, 7.4]} color="#1b1f26" />
+      <Box pos={[22.0, 0.37, 6.5]} size={[0.8, 0.74, 7.3]} color="#2a303a" />
+      <Box pos={[22.1, 0.8, 6.5]} size={[0.5, 0.06, 2.2]} color="#3a414c" />
+      {[3.6, 5.2, 6.8, 8.4, 9.6].map((z) => <Monitor key={z} pos={[22.3, 0.76, z]} rotY={Math.PI / 2} w={0.55} />)}
+      {[4.4, 7.0, 9.0].map((z) => <ErgoChair key={z} pos={[23.3, 0, z]} face={Math.PI / 2} />)}
+      <Box pos={[25.4, 1.0, 10.8]} size={[0.8, 2.0, 0.9]} color="#0d0f13" />
+      {[0.6, 1.0, 1.4, 1.8].map((y) => <Box key={y} pos={[24.99, y, 10.8]} size={[0.02, 0.04, 0.6]} color="#2ef2a0" emissive="#2ef2a0" emissiveIntensity={1.6} />)}
+      <Box pos={[25.4, 1.0, 3.2]} size={[0.8, 2.0, 0.9]} color="#0d0f13" />
+      {/* Storage */}
+      {[-10.5, -7, -3.5].map((z) => (
+        <group key={z}>
+          <Box pos={[25.4, 1.0, z]} size={[0.5, 2.0, 2.4]} color="#3b3f45" />
+          {[0.4, 0.9, 1.4, 1.9].map((y) => <Box key={y} pos={[25.12, y, z]} size={[0.06, 0.03, 2.3]} color="#8d949c" />)}
+        </group>
+      ))}
+    </group>
+  )
+}
+
+export default function SurroundingRooms() {
+  const combined = useStore((s) => s.meetingCombined)
+  return (
+    <group>
+      <Floors />
+      <Cutaway>
+        <Walls />
+        <MeetingWalls combined={combined} />
+      </Cutaway>
+      <CorridorProps />
+      <Lounge />
+      <PublicToilet />
+      <Meeting combined={combined} />
+      <VipLounge />
+      <Coworking />
+      <Ops />
+      <PovOnly>
+        <Ceil x0={-38} x1={26} z0={12} z1={16} y={HC} dots={grid(-36, 24, 13, 15, 4)} />
+        <Ceil x0={-38} x1={-27} z0={-4} z1={12} y={HR} dots={grid(-36, -29, -1, 10, 3.5)} />
+        <Ceil x0={-38} x1={-27} z0={-12} z1={-4} y={HR} dots={grid(-36, -29, -10, -6, 4)} />
+        <Ceil x0={-27} x1={-20} z0={6.5} z1={12} y={HR} dots={grid(-24, -22, 8, 10.5, 2.5)} />
+        <Ceil x0={-27} x1={-20} z0={-1.5} z1={6.5} y={HR} dots={grid(-25, -22, 0, 5, 2.5)} />
+        <Ceil x0={-27} x1={-20} z0={-12} z1={-1.5} y={HR} dots={grid(-25, -22, -9, -3, 3)} />
+        <Ceil x0={20} x1={26} z0={1} z1={12} y={HC} dots={grid(21.5, 24.5, 3, 11, 3)} />
+        <Ceil x0={20} x1={26} z0={-12} z1={1} y={HC} dots={grid(21.5, 24.5, -10, -1, 3)} />
+      </PovOnly>
+    </group>
+  )
+}

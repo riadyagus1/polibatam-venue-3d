@@ -1,0 +1,30 @@
+function Drum({ pos }) {
+  return (
+    <group position={pos}>
+      <Cyl pos={[0, 0.3, 0]} r={0.26} h={0.4} color="#101010" rot={[Math.PI / 2, 0, 0]} />
+      <Cyl pos={[-0.35, 0.7, -0.25]} r={0.17} h={0.14} color="#f1f1f1" />
+      <Cyl pos={[0.05, 0.72, -0.2]} r={0.14} h={0.16} color="#101010" />
+      <Cyl pos={[0.4, 0.72, -0.1]} r={0.16} h={0.18} color="#101010" />
+      <Cyl pos={[0.55, 0.5, 0.15]} r={0.22} h={0.3} color="#101010" />
+      <Cyl pos={[-0.7, 1.0, -0.1]} r={0.2} h={0.01} color="#d9b44a" metal={0.8} />
+      <Cyl pos={[0.7, 1.15, -0.1]} r={0.22} h={0.01} color="#d9b44a" metal={0.8} />
+      <Cyl pos={[-0.7, 0.5, -0.1]} r={0.012} h={1.0} color="#bbb" metal={0.8} seg={6} />
+      <Cyl pos={[0, 0.25, -0.75]} r={0.17} h={0.05} color="#222" />
+      <Cyl pos={[0, 0.12, -0.75]} r={0.015} h={0.25} color="#bbb" seg={6} />
+    </group>
+  )
+}
+
+function Guitar({ pos, body = '#1f7a3a', acoustic = false }) {
+  return (
+    <group position={pos} rotation={[0, 0, 0.1]}>
+      <mesh position={[0, 0.42, 0]} scale={acoustic ? [0.22, 0.3, 0.09] : [0.17, 0.25, 0.04]}>
+        <sphereGeometry args={[1, 16, 12]} />
+        <meshStandardMaterial color={body} roughness={0.4} />
+      </mesh>
+      <Box pos={[0, 0.98, 0]} size={[0.045, 0.82, 0.02]} color="#3b2415" />
+      <Box pos={[0, 1.42, 0]} size={[0.07, 0.14, 0.02]} color="#1b1b1b" />
+    </group>
+  )
+}
+
