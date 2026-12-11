@@ -50,7 +50,7 @@ export function ZoneLayer() {
 
 const PIN_IDS = (hallOpen) => [
   'hall1', 'hall2', 'hall3', 'vipSofa', 'prefunction',
-  'restrooms', 'foyer', 'entrance', 'prepRooms', 'ops',
+  'toiletUmum', 'vipLounge', 'interactiveArea', 'meetingRooms', 'coworking', 'ops',
 ].map((id) => ({ id, hallOpen }))
 
 function Pin({ id }) {

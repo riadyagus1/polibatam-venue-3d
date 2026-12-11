@@ -163,33 +163,40 @@ export const ZONES = {
     desc: 'Koridor panjang di sisi Hall dengan pintu kayu ukir Gate 1–5, panel kisi kayu & marmer, backdrop photo booth, dan pouf seating.',
     facilities: ['Pintu kayu ukir Gate 1–5', 'Panel kisi kayu & marmer', 'Backdrop photo booth Polibatam', 'Pouf seating tosca/mustard/abu', 'Lantai vinyl marmer hijau-krem', 'Signage & lighting strip'],
   },
-  restrooms: {
-    id: 'restrooms', name: 'Restrooms', short: 'Restrooms', kind: 'room',
-    rect: { x0: -33, x1: -23.5, z0: -12, z1: -4 }, pin: [-28, 3.4, -8], bookable: false,
-    capacity: 0, cam: view(-28, -8, 12, 10), pov: povAt(-27, -5, -29, -8),
-    desc: 'Deretan bilik toilet dengan sekat dan meja wastafel yang diputar sejajar kemiringan dinding luar barat-laut (BC), mengikuti denah CAD.',
-    facilities: ['4 bilik toilet (cubicles) dengan sekat', 'Meja wastafel panjang dengan cermin', 'Mengikuti kemiringan dinding luar NW'],
+  toiletUmum: {
+    id: 'toiletUmum', name: 'Toilet Umum', short: 'Toilet Umum', kind: 'room',
+    rect: { x0: -24, x1: -20, z0: -12, z1: -6 }, pin: [-22, 3.4, -9], bookable: false,
+    capacity: 0, cam: view(-22, -9, 12, 7), pov: povAt(-22, -8, -22, -12),
+    desc: 'Area toilet umum di pojok kanan atas sayap kiri (kolom kanan), dengan 4 bilik WC, meja wastafel panjang, dan cermin dinding.',
+    facilities: ['4 bilik WC dengan sekat', 'Meja wastafel panjang', 'Cermin dinding'],
   },
-  foyer: {
-    id: 'foyer', name: 'West Foyer & Lounge', short: 'West Foyer & Lounge', kind: 'room',
-    rect: { x0: -32, x1: -23.5, z0: -4, z1: 8 }, pin: [-27, 3.4, 3], bookable: true,
-    capacity: 20, cam: view(-27.5, 3, 15, 11), pov: povAt(-27, 4, -22, 2),
-    desc: 'Area foyer / sitting lounge di sudut lancip sayap kiri. Berisi 2 cluster meja bundar kecil dengan 4 kursi per meja, tanaman hias, dan pouf lounge.',
-    facilities: ['2 cluster meja bundar + 4 kursi', 'Pouf lounge tosca & mustard', 'Tanaman hias', 'Dinding partisi miring (sudut lancip D)'],
+  vipLounge: {
+    id: 'vipLounge', name: 'VIP Lounge & Music Studio', short: 'VIP Lounge & Music', kind: 'room',
+    rect: { x0: -24, x1: -20, z0: -6, z1: 0 }, pin: [-22, 3.4, -3], bookable: true,
+    capacity: 12, cam: view(-22, -3, 14, 9), pov: povAt(-23, -3, -20, -6),
+    desc: 'Ruang multifungsi (kolom kanan, di bawah Toilet): Area VIP Lounge dengan sofa tosca dan armchair mustard, serta Music Studio dengan keyboard dan gitar.',
+    facilities: ['Sofa 3-seater tosca', '2 armchair mustard', 'Meja bundar lounge', 'Keyboard & drum stand', 'Gitar elektrik'],
   },
-  entrance: {
-    id: 'entrance', name: 'West Entrance', short: 'West Entrance', kind: 'room',
-    rect: { x0: -30, x1: -24, z0: 8, z1: 14 }, pin: [-27, 3.4, 11], bookable: false,
-    capacity: 0, cam: view(-28, 11, 12, 11), pov: povAt(-27, 10, -24, 12),
-    desc: 'Tangga eksterior miring di luar dinding DE menuju foyer, lengkap dengan landing, railing, dan tanaman hias.',
-    facilities: ['Landing paving diagonal', '3 step batu menurun', 'Railing poles', 'Tanaman hias flanking entrance'],
+  interactiveArea: {
+    id: 'interactiveArea', name: 'Interactive Lounge', short: 'Interactive Lounge', kind: 'room',
+    rect: { x0: -34, x1: -24, z0: -6, z1: 12 }, pin: [-29, 3.4, 3], bookable: true,
+    capacity: 40, cam: view(-29, 3, 18, 14), pov: povAt(-29, 4, -25, 2),
+    desc: 'Area lounge interaktif di kolom kiri (menempel dinding vertikal luar dengan 2 pasang pintu dari Lobby/Void). Plafon oval, 2 meja bundar dengan pouf warna-warni, Interactive TV.',
+    facilities: ['Plafon oval drop ceiling dengan lampu', '2 meja bundar + pouf tosca/mustard', 'Interactive TV berdiri', '2 pasang pintu ganda dari Lobby Void', 'Tanaman hias sudut'],
   },
-  prepRooms: {
-    id: 'prepRooms', name: 'Prep / Support Rooms', short: 'Prep / Support', kind: 'room',
-    rect: { x0: -23.5, x1: -20, z0: -9, z1: 6 }, pin: [-21.75, 3.4, -2], bookable: true,
-    capacity: 24, cam: view(-21.75, -2, 14, 10), pov: povAt(-23, 0, -20, 0),
-    desc: '3 ruang kecil penunjang yang menempel langsung pada dinding kiri Hall 1. Berisi deretan meja kecil + kursi untuk prep, briefing, atau support staff.',
-    facilities: ['3 ruang Prep (Prep 1 / 2 / 3)', 'Meja kerja kecil + 4 kursi per ruang', 'Akses langsung ke Hall 1', 'Koridor sempit ke pintu gate'],
+  meetingRooms: {
+    id: 'meetingRooms', name: 'Meeting Room 1 & 2', short: 'Meeting Rooms', kind: 'room',
+    rect: { x0: -24, x1: -20, z0: 0, z1: 10 }, pin: [-22, 3.4, 5], bookable: true,
+    capacity: 20, cam: view(-22, 5, 14, 10), pov: povAt(-23, 5, -20, 5),
+    desc: '2 ruang rapat modular (kolom kanan, di bawah VIP Lounge) yang dipisahkan partisi lipat. Meja U-shape, kursi konferensi, layar TV presentasi.',
+    facilities: ['Meja rapat U-shape putih', 'Kursi konferensi berpita tosca', 'Layar TV presentasi', 'Partisi lipat (movable partition)'],
+  },
+  coworking: {
+    id: 'coworking', name: 'Common Coworking Space', short: 'Coworking', kind: 'room',
+    rect: { x0: -24, x1: -20, z0: 10, z1: 12 }, pin: [-22, 3.4, 11], bookable: true,
+    capacity: 6, cam: view(-22, 11, 11, 7), pov: povAt(-23, 11, -20, 11),
+    desc: 'Ruang kerja bersama (pojok kanan bawah sayap kiri), berisi meja L-shape dengan laptop dan kursi kerja.',
+    facilities: ['Meja kerja L-shape', '3–4 kursi kerja', 'Laptop workstation'],
   },
   ops: {
     id: 'ops', name: 'Ruang Operator (per Hall)', short: 'R. Operator', kind: 'room',
@@ -211,7 +218,7 @@ export function activeZoneIds(hallOpen) {
   return [
     ...(hallOpen ? ['fullHall'] : ['hall1', 'hall2', 'hall3']),
     'vipSofa', 'prefunction',
-    'restrooms', 'foyer', 'entrance', 'prepRooms',
+    'toiletUmum', 'vipLounge', 'interactiveArea', 'meetingRooms', 'coworking',
     'ops',
   ]
 }

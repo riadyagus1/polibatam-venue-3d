@@ -56,35 +56,50 @@ export default function Minimap() {
         {hallOpen ? rect('fullHall') : ['hall1', 'hall2', 'hall3'].map((h) => rect(h))}
         {!hallOpen && HALL_SPLIT_X.map((x) => <line key={x} x1={x} x2={x} y1={-12} y2={12} stroke="#f8fafc" strokeWidth={0.35} />)}
         {rect('prefunction', '#334155')}
-        {/* Sayap Kiri — polygon CAD A(-20,-12) B(-24,-12) C(-35,-1) D(-27,7) E(-24,12) F(-20,12) */}
-        <polygon points="-20,-12 -24,-12 -35,-1 -27,7 -24,12 -20,12"
+        {/* Sayap Kiri — dinding luar kiri VERTIKAL, diagonal hanya pojok kiri atas */}
+        <polygon points="-20,-12 -26,-12 -34,-6 -34,12 -20,12"
           fill="#0f766e" fillOpacity={0.15} stroke="#5eead4" strokeOpacity={0.7} strokeWidth={0.3} />
-        {/* Restrooms (sepanjang dinding BC) */}
-        <polygon points="-24,-12 -33,-4 -23.5,-4 -23.5,-9"
-          fill={focus === 'restrooms' ? '#f59e0b' : '#334155'}
-          fillOpacity={focus === 'restrooms' ? 0.45 : 0.35}
+        {/* Interactive Lounge — kolom kiri (x=-34..-24, z=-6..12) */}
+        <rect x={-34} y={-6} width={10} height={18}
+          fill={focus === 'interactiveArea' ? '#f59e0b' : '#0f766e'}
+          fillOpacity={focus === 'interactiveArea' ? 0.45 : 0.35}
+          stroke="#5eead4" strokeOpacity={0.6} strokeWidth={0.25} />
+        {label(-29, 2.5, 'INTERACTIVE', 0.8)}
+        {label(-29, 3.6, 'LOUNGE', 0.8)}
+        {/* Kolom kanan: garis pemisah vertikal x=-24 */}
+        <line x1={-24} x2={-24} y1={-12} y2={12} stroke="#f8fafc" strokeOpacity={0.5} strokeWidth={0.25} />
+        {/* Toilet Umum (x=-24..-20, z=-12..-6) */}
+        <rect x={-24} y={-12} width={4} height={6}
+          fill={focus === 'toiletUmum' ? '#f59e0b' : '#334155'}
+          fillOpacity={focus === 'toiletUmum' ? 0.45 : 0.35}
           stroke="#5eead4" strokeOpacity={0.5} strokeWidth={0.25} />
-        {label(-28, -7, 'RESTROOMS', 0.95)}
-        {/* West Foyer & Lounge (area sudut lancip D) */}
-        <polygon points="-33,-4 -35,-1 -27,7 -23.5,7 -23.5,-4"
-          fill={focus === 'foyer' ? '#f59e0b' : '#0f766e'}
-          fillOpacity={focus === 'foyer' ? 0.45 : 0.35}
+        {label(-22, -9.2, 'TOILET', 0.85)}
+        {/* VIP Lounge & Music (x=-24..-20, z=-6..0) */}
+        <rect x={-24} y={-6} width={4} height={6}
+          fill={focus === 'vipLounge' ? '#f59e0b' : '#0f766e'}
+          fillOpacity={focus === 'vipLounge' ? 0.45 : 0.35}
           stroke="#5eead4" strokeOpacity={0.6} strokeWidth={0.25} />
-        {label(-28, 3, 'WEST FOYER', 0.9)}
-        {label(-28, 4.3, '& LOUNGE', 0.8)}
-        {/* West Entrance landing di luar DE */}
-        <polygon points="-27,7 -24,12 -26,15 -30,9"
-          fill={focus === 'entrance' ? '#f59e0b' : '#1e293b'}
-          fillOpacity={0.55} stroke="#fbbf24" strokeOpacity={0.6} strokeWidth={0.3} />
-        {label(-28, 11, 'WEST ENTRANCE', 0.85)}
-        {/* Prep / Support Rooms (deretan 3 ruang di x=-23.5..-20) */}
-        <rect x={-23.5} y={-9} width={3.5} height={15}
-          fill={focus === 'prepRooms' ? '#f59e0b' : '#0f766e'}
-          fillOpacity={focus === 'prepRooms' ? 0.45 : 0.35}
+        {label(-22, -3.2, 'VIP', 0.8)}
+        {label(-22, -2.1, 'LOUNGE', 0.8)}
+        {/* Meeting Room 1 (x=-24..-20, z=0..5) */}
+        <rect x={-24} y={0} width={4} height={5}
+          fill={focus === 'meetingRooms' ? '#f59e0b' : '#0f766e'}
+          fillOpacity={focus === 'meetingRooms' ? 0.45 : 0.35}
           stroke="#5eead4" strokeOpacity={0.6} strokeWidth={0.25} />
-        {[-4, 1].map((z) => <line key={z} x1={-23.5} x2={-20} y1={z} y2={z} stroke="#f8fafc" strokeOpacity={0.5} strokeWidth={0.2} />)}
-        {label(-21.75, -1.5, 'PREP /', 0.75)}
-        {label(-21.75, -0.3, 'SUPPORT', 0.75)}
+        {/* Meeting Room 2 (x=-24..-20, z=5..10) */}
+        <rect x={-24} y={5} width={4} height={5}
+          fill={focus === 'meetingRooms' ? '#f59e0b' : '#0f766e'}
+          fillOpacity={focus === 'meetingRooms' ? 0.45 : 0.35}
+          stroke="#5eead4" strokeOpacity={0.6} strokeWidth={0.25} />
+        <line x1={-24} x2={-20} y1={5} y2={5} stroke="#f8fafc" strokeOpacity={0.5} strokeWidth={0.2} />
+        {label(-22, 2.5, 'MTG 1', 0.75)}
+        {label(-22, 7.5, 'MTG 2', 0.75)}
+        {/* Common Coworking (x=-24..-20, z=10..12) */}
+        <rect x={-24} y={10} width={4} height={2}
+          fill={focus === 'coworking' ? '#f59e0b' : '#334155'}
+          fillOpacity={focus === 'coworking' ? 0.45 : 0.35}
+          stroke="#5eead4" strokeOpacity={0.5} strokeWidth={0.25} />
+        {label(-22, 11.1, 'COWRK', 0.75)}
         {label(0, 0.5, hallOpen ? 'GRAND HALL' : '', 2)}
         {!hallOpen && [-13.3, 0, 13.3].map((x, i) => label(x, 0.5, `HALL ${i + 1}`, 1.8))}
         {label(-6, 14.6, 'PREFUNCTION / GATE 1-6', 1.2)}

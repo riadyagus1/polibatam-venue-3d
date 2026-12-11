@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(npm run *)",
-      "mcp__plugin_ecc_playwright__browser_snapshot"
+      "mcp__plugin_ecc_playwright__browser_snapshot",
+      "Bash(npx vite *)"
     ]
   }
 }
