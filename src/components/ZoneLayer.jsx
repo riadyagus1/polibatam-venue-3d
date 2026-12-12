@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import { Html } from '@react-three/drei'
 import {
   useStore, setHover, flyToZone, zoneStatus, seatStatus, STATUS_LABEL,
@@ -71,7 +71,7 @@ function Pin({ id }) {
     || (/^meeting[AB]$/.test(id) && meetingCombined && focus === 'meetingAll')
   if (mode === 'pov') return null
   return (
-    <Html position={z.pin} center occlude={false} zIndexRange={[40, 0]} style={{ transition: 'opacity .3s', opacity: mode === 'zone' && !active ? 0.55 : 1 }}>
+    <Html position={z.pin} center occlude={false} zIndexRange={[200, 0]} style={{ transition: 'opacity .3s', opacity: mode === 'zone' && !active ? 0.55 : 1 }}>
       <button
         onClick={() => flyToZone(id)}
         className={`group flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-100 shadow-lg backdrop-blur-md transition hover:scale-110 ${
@@ -89,6 +89,11 @@ function Pin({ id }) {
 export function Pins() {
   const hallOpen = useStore((s) => s.hallOpen)
   const meetingCombined = useStore((s) => s.meetingCombined)
+  const [, forceUpdate] = useState(0)
+  useEffect(() => {
+    const timer = setTimeout(() => forceUpdate((n) => n + 1), 100)
+    return () => clearTimeout(timer)
+  }, [])
   return <>{PIN_IDS(hallOpen, meetingCombined).map(({ id }) => <Pin key={id} id={id} />)}</>
 }
 
