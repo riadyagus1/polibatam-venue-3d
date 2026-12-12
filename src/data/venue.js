@@ -1,4 +1,4 @@
-// Data & konstanta venue Polibatam Convention & Gallery Lt.2 (satuan meter)
+// Data & konstanta venue Polibatam Auditorium Lt.2 (satuan meter)
 // Denah mengikuti "NEW LAYOUT PLAN LT 2" (PDF): Hall 40 x 24 m dengan 3 panggung di sisi dinding panjang,
 // koridor Prefunction (Gate 1-5) di sisi dinding panjang lainnya, dan ruang-ruang pendukung
 // (Coworking, Meeting, VIP Lounge, Interactive Lounge, Toilet) di ujung (grid 14) hall.
@@ -143,7 +143,7 @@ export const ZONES = {
   hall2: hallZone(2),
   hall3: hallZone(3),
   fullHall: {
-    id: 'fullHall', name: 'Full Convention Hall', short: 'Grand Hall', kind: 'hall', hall: 0,
+    id: 'fullHall', name: 'Full Auditorium', short: 'Grand Hall', kind: 'hall', hall: 0,
     rect: { x0: -20, x1: 20, z0: -12, z1: 12 }, pin: [0, 7, 2], bookable: true,
     capacity: ALL_SEATS.length, cam: { pos: [0, 30, 33], target: [0, 0, 0] }, pov: povAt(0, 10.5, 0, -10),
     desc: 'Mode Grand Hall: seluruh partisi lipat dibuka sehingga Hall 1, 2, dan 3 menyatu menjadi satu ruang konvensi 40 × 24 m dengan tiga videotron.',
@@ -157,14 +157,14 @@ export const ZONES = {
     facilities: ['Armchair abu-abu + bantal tosca', 'Meja kopi rangka hitam + top kayu', 'Jarak ke panggung ± 3 m'],
   },
   prefunction: {
-    id: 'prefunction', name: 'Corridor & Gallery', short: 'Corridor', kind: 'room',
+    id: 'prefunction', name: 'Corridor', short: 'Corridor', kind: 'room',
     rect: { x0: -38, x1: 26, z0: 12, z1: 16 }, pin: [-4, 3.2, 14], bookable: true,
     capacity: 150, cam: { pos: [-6, 28, 42], target: [-6, 0, 12] }, pov: povAt(-19, 14, 10, 14),
     desc: 'Koridor panjang di sisi Hall dengan pintu kayu ukir Gate 1–5, panel kisi kayu & marmer, backdrop photo booth, dan pouf seating.',
     facilities: ['Pintu kayu ukir Gate 1–5', 'Panel kisi kayu & marmer', 'Backdrop photo booth Polibatam', 'Pouf seating tosca/mustard/abu', 'Lantai vinyl marmer hijau-krem', 'Signage & lighting strip'],
   },
   toiletUmum: {
-    id: 'toiletUmum', name: 'Toilet Umum', short: 'Toilet Umum', kind: 'room',
+    id: 'toiletUmum', name: 'Toilet', short: 'Toilet', kind: 'room',
     rect: { x0: -24, x1: -20, z0: -12, z1: -6 }, pin: [-22, 3.4, -9], bookable: false,
     capacity: 0, cam: view(-22, -9, 12, 7), pov: povAt(-22, -8, -22, -12),
     desc: 'Area toilet umum di pojok kanan atas sayap kiri (kolom kanan), dengan 4 bilik WC, meja wastafel panjang, dan cermin dinding.',
@@ -212,12 +212,26 @@ export const ZONES = {
     desc: 'Ruang kerja bersama (pojok kanan bawah sayap kiri), berisi meja L-shape dengan laptop dan kursi kerja.',
     facilities: ['Meja kerja L-shape', '3–4 kursi kerja', 'Laptop workstation'],
   },
-  ops: {
-    id: 'ops', name: 'Ruang Operator (per Hall)', short: 'R. Operator', kind: 'room',
+  'operator-hall-1': {
+    id: 'operator-hall-1', name: 'R. Operator Hall 1', short: 'Ops Hall 1', kind: 'room',
+    rect: { x0: -15.33, x1: -11.33, z0: 9.6, z1: 11.9 }, pin: [-13.33, 3.4, 10.7], bookable: false,
+    capacity: 3, cam: { pos: [-13.33, 10, 24], target: [-13.33, 1.5, 10.7] }, pov: povAt(-13.33, 10.4, -13.33, -10),
+    desc: 'Booth operator Hall 1 di belakang-tengah, menghadap panggung Hall 1 lewat kaca one-way. Kontrol audio, videotron LED, dan sistem pencahayaan Hall 1.',
+    facilities: ['Kaca one-way menghadap panggung Hall 1', 'Mixer audio & kontrol videotron Hall 1', 'Konsol 3 monitor + lampu indikator', 'Kontrol lighting & sound system Hall 1'],
+  },
+  'operator-hall-2': {
+    id: 'operator-hall-2', name: 'R. Operator Hall 2', short: 'Ops Hall 2', kind: 'room',
     rect: { x0: -2, x1: 2, z0: 9.6, z1: 11.9 }, pin: [0, 3.4, 10.7], bookable: false,
     capacity: 3, cam: { pos: [0, 10, 24], target: [0, 1.5, 10.7] }, pov: povAt(0, 10.4, 0, -10),
-    desc: 'Booth operator di belakang-tengah setiap Hall, menghadap panggung lewat kaca one-way. Setiap Hall (1, 2, 3) memiliki satu booth sendiri untuk kontrol audio, visual, dan lighting.',
-    facilities: ['Kaca one-way menghadap panggung', 'Mixer audio & kontrol videotron', '1 booth operator per Hall (3 total)', 'Konsol 3 monitor + lampu indikator'],
+    desc: 'Booth operator Hall 2 di belakang-tengah, menghadap panggung Hall 2 lewat kaca one-way. Kontrol audio, videotron LED, dan sistem pencahayaan Hall 2.',
+    facilities: ['Kaca one-way menghadap panggung Hall 2', 'Mixer audio & kontrol videotron Hall 2', 'Konsol 3 monitor + lampu indikator', 'Kontrol lighting & sound system Hall 2'],
+  },
+  'operator-hall-3': {
+    id: 'operator-hall-3', name: 'R. Operator Hall 3', short: 'Ops Hall 3', kind: 'room',
+    rect: { x0: 11.33, x1: 15.33, z0: 9.6, z1: 11.9 }, pin: [13.33, 3.4, 10.7], bookable: false,
+    capacity: 3, cam: { pos: [13.33, 10, 24], target: [13.33, 1.5, 10.7] }, pov: povAt(13.33, 10.4, 13.33, -10),
+    desc: 'Booth operator Hall 3 di belakang-tengah, menghadap panggung Hall 3 lewat kaca one-way. Kontrol audio, videotron LED, dan sistem pencahayaan Hall 3.',
+    facilities: ['Kaca one-way menghadap panggung Hall 3', 'Mixer audio & kontrol videotron Hall 3', 'Konsol 3 monitor + lampu indikator', 'Kontrol lighting & sound system Hall 3'],
   },
 }
 
@@ -234,6 +248,6 @@ export function activeZoneIds(hallOpen, meetingCombined = true) {
     'vipSofa', 'prefunction',
     'toiletUmum', 'vipLounge', 'interactiveArea',
     ...(meetingCombined ? ['meetingAll'] : ['meetingA', 'meetingB']),
-    'coworking', 'ops',
+    'coworking', 'operator-hall-1', 'operator-hall-2', 'operator-hall-3',
   ]
 }

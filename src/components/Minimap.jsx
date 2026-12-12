@@ -104,11 +104,17 @@ export default function Minimap() {
         {label(0, 0.5, hallOpen ? 'GRAND HALL' : '', 2)}
         {!hallOpen && [-13.3, 0, 13.3].map((x, i) => label(x, 0.5, `HALL ${i + 1}`, 1.8))}
         {label(-6, 14.6, 'PREFUNCTION / GATE 1-6', 1.2)}
-        {/* Booth operator per Hall di belakang-tengah, menghadap panggung (utara) */}
-        {[-13.33, 0, 13.33].map((x) => (
-          <rect key={x} x={x - 2} y={9.6} width={4} height={2.3} fill="#1b8f8f" fillOpacity={0.55} stroke="#5eead4" strokeOpacity={0.6} strokeWidth={0.25} />
+        {/* Booth operator per Hall — highlight aktif per zona */}
+        {[['operator-hall-1', -13.33], ['operator-hall-2', 0], ['operator-hall-3', 13.33]].map(([id, x], i) => (
+          <g key={id}>
+            <rect x={x - 2} y={9.6} width={4} height={2.3}
+              fill={focus === id ? '#f59e0b' : '#1b8f8f'}
+              fillOpacity={focus === id ? 0.6 : 0.5}
+              stroke={focus === id ? '#fbbf24' : '#5eead4'}
+              strokeOpacity={0.7} strokeWidth={0.25} />
+            {label(x, 11.3, `OPS ${i + 1}`, 0.85)}
+          </g>
         ))}
-        {label(0, 8.9, 'R. OPERATOR', 0.9)}
         <rect x={20} y={-12} width={6} height={24} fill="#334155" fillOpacity={0.35} stroke="#5eead4" strokeOpacity={0.5} strokeWidth={0.25} />
         {label(23, 0, 'STORAGE ROOM', 0.9)}
         <g ref={ring}><circle r={1.3} fill="#5eead4" opacity={0.25} /></g>

@@ -45,7 +45,7 @@ function Header() {
     <div className={`pointer-events-auto flex items-center gap-3 rounded-xl ${glass} px-3.5 py-2.5 shadow-xl`}>
       <img src={logoUrl} alt="Polibatam" className="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-0.5" />
       <div className="leading-tight">
-        <div className="text-[13px] font-extrabold tracking-[0.12em] text-white">POLIBATAM CONVENTION &amp; GALLERY</div>
+        <div className="text-[13px] font-extrabold tracking-[0.12em] text-white">POLIBATAM AUDITORIUM</div>
         <div className="text-[11px] font-medium text-teal-300">3D Virtual Venue &amp; Seat Explorer</div>
       </div>
     </div>
@@ -244,7 +244,7 @@ function Drawer() {
         : /^meeting/.test(sel.id) ? (combined ? 'Terbuka — 1 ruang besar' : 'Tertutup — 2 ruang kecil') : null
       content = (
         <>
-          <Title name={z.name} sub={z.kind === 'hall' ? 'Main Convention Hall' : 'Zona Ruangan'} status={status} />
+          <Title name={z.name} sub={z.kind === 'hall' ? 'Main Auditorium' : 'Zona Ruangan'} status={status} />
           <p className="mb-2 text-xs leading-relaxed text-slate-400">{z.desc}</p>
           <div className="divide-y divide-slate-800/80">
             <Row icon={Users} label="Kapasitas">{z.capacity} {z.kind === 'hall' || z.kind === 'sofa' ? 'kursi' : 'orang'}{free !== null && <span className="text-slate-400"> · {free} kursi masih tersedia</span>}</Row>

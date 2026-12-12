@@ -317,12 +317,3 @@ export const labelTexture = (text, { w = 512, h = 128, fg = '#0b1b1b', bg = null
     const lh = h / lines.length
     lines.forEach((ln, i) => g.fillText(ln, align === 'center' ? w / 2 : 16, lh * (i + 0.5), w - 24))
   })
-
-export const floorDecal = () =>
-  make('floordecal', 1024, 256, (g, w, h) => {
-    g.clearRect(0, 0, w, h)
-    g.fillStyle = 'rgba(233,223,199,0.55)'
-    g.font = 'italic 700 190px "Segoe Script", "Brush Script MT", cursive'
-    g.textAlign = 'center'; g.textBaseline = 'middle'
-    g.fillText('polibatam', w / 2, h / 2)
-  })

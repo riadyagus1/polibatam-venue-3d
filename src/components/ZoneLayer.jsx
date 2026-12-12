@@ -53,7 +53,7 @@ const PIN_IDS = (hallOpen, meetingCombined) => [
   'hall1', 'hall2', 'hall3', 'vipSofa', 'prefunction',
   'toiletUmum', 'vipLounge', 'interactiveArea',
   ...(meetingCombined ? ['meetingAll'] : ['meetingA', 'meetingB']),
-  'coworking', 'ops',
+  'coworking', 'operator-hall-1', 'operator-hall-2', 'operator-hall-3',
 ].map((id) => ({ id }))
 
 function Pin({ id }) {

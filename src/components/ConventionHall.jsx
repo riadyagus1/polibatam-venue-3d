@@ -8,7 +8,7 @@ import { useStore } from '../store'
 import { HALL, HALL_CX, HALL_SPLIT_X, SOFA_TABLES, STAGE_W, VIDEOTRON_W, GATES, LATTICE, PILLARS } from '../data/venue'
 import {
   marbleGreen, marbleCream, marbleWhite, fabricWall, wallTan, carpetBlue, carvedDoor, tumpalPanel,
-  videotronTexture, labelTexture, garudaTexture, portraitTexture, flagPolibatam, flagMerahPutih, floorDecal, logoTexture,
+  videotronTexture, labelTexture, garudaTexture, portraitTexture, flagPolibatam, flagMerahPutih, logoTexture,
 } from '../utils/textures'
 
 const WALL = '#ece8df'
@@ -29,7 +29,6 @@ function HallFloor() {
           </mesh>
         </group>
       ))}
-      <Panel pos={[0, 0.012, 2]} rot={[-Math.PI / 2, 0, 0]} size={[16, 4]} map={floorDecal()} transparent />
     </group>
   )
 }

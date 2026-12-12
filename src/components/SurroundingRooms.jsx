@@ -205,7 +205,7 @@ function Walls() {
 function CorridorProps() {
   return (
     <group>
-      <Gantry x={17.6} text={'• Prefunction Area   • R. Operator\n• Hall 1, 2 & 3   • Storage & Toilet'} />
+      <Gantry x={17.6} text={'• Corridor   • R. Operator\n• Hall 1, 2 & 3   • Storage & Toilet'} />
       {/* Photo booth backdrop (dinding selatan koridor) */}
       <Box pos={[-14.5, 0.12, 15.0]} size={[3.4, 0.24, 1.7]} color="#e9dfc7" map={woodPlank(1, 1, '#d8c7a4')} />
       <Box pos={[-14.5, 1.75, 15.78]} size={[3.3, 3.0, 0.06]} color="#5a3b2a" />
