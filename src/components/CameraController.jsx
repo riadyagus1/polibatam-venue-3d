@@ -27,7 +27,7 @@ export default function CameraController() {
     lastYaw: 0, lastPitch: 0,
   })
 
-  // Set isTransitioning whenever the camera goal changes (zone fly / overview reset)
+  // Primitive key — useEffect only fires when the destination actually changes
   const camGoalKey = useStore((s) => s.camGoal.key)
   useEffect(() => {
     const goal = getState().camGoal
@@ -36,7 +36,7 @@ export default function CameraController() {
     isTransitioning.current = true
   }, [camGoalKey])
 
-  // Set isTransitioning when POV key changes (new seat or zone POV entered)
+  // Primitive key — fires only when a new seat/zone POV is entered
   const povKey = useStore((s) => s.pov?.key ?? -1)
   useEffect(() => {
     isTransitioning.current = true
@@ -78,12 +78,10 @@ export default function CameraController() {
 
         camera.position.set(...pov.pos)
 
-        // Build look direction from seat yaw/pitch
         _e.set(pitch, yaw, 0)
         _q.setFromEuler(_e)
         _fwd.set(0, 0, -1).applyQuaternion(_q)
 
-        // Target must be ≥ 0.15 m from camera so OrbitControls can rotate freely
         const LOOK_DIST = 0.15
         if (ctrl) {
           ctrl.target.set(
@@ -91,26 +89,23 @@ export default function CameraController() {
             pov.pos[1] + _fwd.y * LOOK_DIST,
             pov.pos[2] + _fwd.z * LOOK_DIST,
           )
-          // Drain stale sphericalDelta without decaying it
           ctrl.enableDamping = false
           ctrl.update()
           ctrl.enableDamping = true
         }
       }
 
-      // OrbitControls drives all look-around in POV; never call camera.lookAt() here
       if (ctrl) ctrl.update()
 
     // ══ OVERVIEW / ZONE MODE ════════════════════════════════════════════
     } else {
-      // Restore settings on first frame after leaving POV
+      // First frame after leaving POV — restore controls, then start fly-out
       if (s.prevMode === 'pov') {
         s.prevMode = state.mode
         s.fov      = 45
         camera.up.set(0, 1, 0)
         if (ctrl) {
-          // Move ctrl.target to the destination FIRST so camera→target >> minDistance,
-          // preventing OrbitControls from snapping the camera when minDistance is enforced
+          // Set target far away FIRST so camera→target >> minDistance (prevents snap)
           ctrl.target.copy(targetLookAt.current)
           ctrl.enableZoom    = true
           ctrl.enablePan     = true
@@ -128,33 +123,32 @@ export default function CameraController() {
       }
       s.prevMode = state.mode
 
-      // ── Lerp toward target — ONLY while isTransitioning is true ───────
-      if (isTransitioning.current && ctrl) {
+      // ── Lerp toward target — stops the moment user touches the mouse ──
+      if (isTransitioning.current) {
         const lam = 2.8
         camera.position.x = damp(camera.position.x, targetPos.current.x, lam, dt)
         camera.position.y = damp(camera.position.y, targetPos.current.y, lam, dt)
         camera.position.z = damp(camera.position.z, targetPos.current.z, lam, dt)
-        ctrl.target.x = damp(ctrl.target.x, targetLookAt.current.x, lam, dt)
-        ctrl.target.y = damp(ctrl.target.y, targetLookAt.current.y, lam, dt)
-        ctrl.target.z = damp(ctrl.target.z, targetLookAt.current.z, lam, dt)
+        if (ctrl) {
+          ctrl.target.x = damp(ctrl.target.x, targetLookAt.current.x, lam, dt)
+          ctrl.target.y = damp(ctrl.target.y, targetLookAt.current.y, lam, dt)
+          ctrl.target.z = damp(ctrl.target.z, targetLookAt.current.z, lam, dt)
+        }
 
         _tmp.copy(targetPos.current)
         if (
-          camera.position.distanceTo(_tmp) < 0.08 &&
-          ctrl.target.distanceTo(targetLookAt.current) < 0.08
+          camera.position.distanceTo(_tmp) < 0.1 &&
+          ctrl && ctrl.target.distanceTo(targetLookAt.current) < 0.1
         ) {
-          // Camera has arrived — snap exactly and stop lerp so user can rotate freely
+          // Arrived — snap exactly and stop; lerp will not run again until a new goal is set
           camera.position.copy(targetPos.current)
           ctrl.target.copy(targetLookAt.current)
           isTransitioning.current = false
-          ctrl.update()
-        } else {
-          ctrl.update()
         }
-      } else if (ctrl) {
-        // Not transitioning — OrbitControls handles user rotation with no interference
-        ctrl.update()
       }
+
+      // OrbitControls always drives the final update (applies damping + user input)
+      if (ctrl) ctrl.update()
     }
 
     // ── Smooth FOV ───────────────────────────────────────────────────────
@@ -185,6 +179,7 @@ export default function CameraController() {
       minDistance={2}
       maxDistance={85}
       target={INIT_TARGET}
+      onStart={() => { isTransitioning.current = false }}
     />
   )
 }
