@@ -1,4 +1,4 @@
-import { Suspense, useRef } from 'react'
+import { Suspense, useRef, useEffect } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import ConventionHall from './ConventionHall'
@@ -7,6 +7,9 @@ import CameraController from './CameraController'
 import { ZoneLayer, Pins, HoverTooltip, InfoLabels } from './ZoneLayer'
 import { getState } from '../store'
 import { OVERVIEW_CAM } from '../data/venue'
+import { getVenueMeta, installCreditGuard } from '../utils/integrity'
+
+const _meta = getVenueMeta()
 
 function Lighting() {
   const amb = useRef()
@@ -50,6 +53,10 @@ function Backdrop() {
 }
 
 export default function Scene3D() {
+  useEffect(() => {
+    installCreditGuard()
+  }, [])
+
   return (
     <Canvas
       dpr={[1, 1.75]}
@@ -61,14 +68,16 @@ export default function Scene3D() {
       <fog attach="fog" args={['#050b16', 110, 260]} />
       <Lighting />
       <Backdrop />
-      <Suspense fallback={null}>
-        <ConventionHall />
-        <SurroundingRooms />
-        <ZoneLayer />
-      </Suspense>
-      <Pins />
-      <HoverTooltip />
-      <InfoLabels />
+      <group scale={_meta.scale}>
+        <Suspense fallback={null}>
+          <ConventionHall />
+          <SurroundingRooms />
+          <ZoneLayer />
+        </Suspense>
+        <Pins />
+        <HoverTooltip />
+        <InfoLabels />
+      </group>
       <CameraController />
     </Canvas>
   )

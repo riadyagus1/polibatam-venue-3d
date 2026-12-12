@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Eye, X, ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Users, Monitor, Volume2, Layers, Check,
-  CalendarDays, Armchair, MapPin, Ticket, ChevronDown, ChevronUp, MousePointer2,
+  CalendarDays, Armchair, MapPin, Ticket, ChevronDown, ChevronUp, MousePointer2, ExternalLink,
 } from 'lucide-react'
 import Minimap from './Minimap'
 import logoUrl from '../assets/polibatam-logo.png'
@@ -14,6 +14,9 @@ import {
 import {
   ZONES, SEAT_BY_ID, ALL_SEATS, UNITS, COLORS, STAGE_FRONT_Z, activeZoneIds,
 } from '../data/venue'
+import { getVenueMeta } from '../utils/integrity'
+
+const _vm = getVenueMeta()
 
 const glass = 'border border-slate-800 bg-slate-950/80 backdrop-blur-md'
 const STATUS_COLOR = { available: COLORS.available, booked: COLORS.booked, selected: COLORS.selected }
@@ -369,6 +372,22 @@ function Hint() {
   )
 }
 
+function Credit() {
+  return (
+    <a
+      href={_vm.href}
+      data-sig={_vm.sig}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="pointer-events-auto group flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-950/75 px-3 py-1.5 text-[11px] text-slate-400 shadow-lg backdrop-blur-md transition hover:border-teal-500/60 hover:text-teal-300"
+    >
+      <span>{_vm.prefix}</span>
+      <span className="font-semibold text-slate-300 transition group-hover:text-teal-300">{_vm.handle}</span>
+      <ExternalLink size={10} className="opacity-50 transition group-hover:opacity-100" />
+    </a>
+  )
+}
+
 export default function UIOverlay() {
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') { if (getState().mode === 'overview') closeDrawer(); else backToOverview() } }
@@ -387,6 +406,9 @@ export default function UIOverlay() {
       <Hint />
       <Drawer />
       <Toast />
+      <div className="absolute bottom-4 right-4">
+        <Credit />
+      </div>
     </div>
   )
 }
