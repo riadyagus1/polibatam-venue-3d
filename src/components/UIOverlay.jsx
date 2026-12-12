@@ -54,6 +54,7 @@ function Header() {
 
 function Toolbar() {
   const hallOpen = useStore((s) => s.hallOpen)
+  const meetingCombined = useStore((s) => s.meetingCombined)
   const filter = useStore((s) => s.filter)
   const drawer = useStore((s) => s.drawerOpen)
   const mode = useStore((s) => s.mode)
@@ -67,6 +68,11 @@ function Toolbar() {
           <div className="mb-1 flex items-center gap-1 px-1 text-[9px] font-bold uppercase tracking-widest text-slate-400"><Layers size={10} /> Partisi Hall</div>
           <Segmented id="seg-hall" value={hallOpen} onChange={toggleHall}
             options={[{ value: true, label: 'Full Hall (Gabung)' }, { value: false, label: 'Split (3 Hall)' }]} />
+        </div>
+        <div>
+          <div className="mb-1 flex items-center gap-1 px-1 text-[9px] font-bold uppercase tracking-widest text-slate-400"><Layers size={10} /> Partisi Meeting</div>
+          <Segmented id="seg-meeting" value={meetingCombined} onChange={toggleMeeting}
+            options={[{ value: true, label: 'Gabung (1 Ruang)' }, { value: false, label: 'Split (2 Ruang)' }]} />
         </div>
         <div>
           <div className="mb-1 px-1 text-[9px] font-bold uppercase tracking-widest text-slate-400">Filter Status</div>
@@ -90,12 +96,11 @@ function Toolbar() {
 }
 
 function ZoneNav() {
-  const hallOpen = useStore((s) => s.hallOpen)
   const combined = useStore((s) => s.meetingCombined)
   const focus = useStore((s) => s.focusZone)
   const mode = useStore((s) => s.mode)
   const [open, setOpen] = useState(typeof window !== 'undefined' ? window.innerHeight > 800 : true)
-  const ids = activeZoneIds(hallOpen, combined)
+  const ids = activeZoneIds(false, combined)
   return (
     <div className={`pointer-events-auto mt-3 w-[250px] rounded-xl ${glass} p-2 shadow-xl`}>
       <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between px-1.5 py-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
@@ -278,7 +283,7 @@ function Drawer() {
       {content && (
         <motion.aside
           key="drawer"
-          initial={{ x: '105%' }} animate={{ x: 0 }} exit={{ x: '105%' }}
+          initial={{ x: '105%' }} animate={{ x: 0 }} exit={{ x: '105%', transition: { duration: 0.08 } }}
           transition={{ type: 'spring', stiffness: 260, damping: 30 }}
           className={`pointer-events-auto absolute bottom-4 right-4 top-4 z-30 flex w-[390px] max-w-[calc(100vw-2rem)] flex-col rounded-2xl ${glass} shadow-2xl`}
         >

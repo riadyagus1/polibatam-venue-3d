@@ -71,6 +71,7 @@ export function flyToZone(id) {
   const s = state
   let zid = id
   if (/^hall\d$/.test(id) && s.hallOpen) zid = 'fullHall'
+  if (/^meeting[AB]$/.test(id) && s.meetingCombined) zid = 'meetingAll'
   const z = ZONES[zid]
   if (!z) return
   const same = s.mode === 'zone' && s.focusZone === zid

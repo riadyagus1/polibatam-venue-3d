@@ -40,7 +40,8 @@ function ZonePlane({ id }) {
 
 export function ZoneLayer() {
   const hallOpen = useStore((s) => s.hallOpen)
-  const ids = useMemo(() => activeZoneIds(hallOpen), [hallOpen])
+  const meetingCombined = useStore((s) => s.meetingCombined)
+  const ids = useMemo(() => activeZoneIds(hallOpen, meetingCombined), [hallOpen, meetingCombined])
   return (
     <group>
       {ids.map((id) => <ZonePlane key={id} id={id} />)}
@@ -48,21 +49,29 @@ export function ZoneLayer() {
   )
 }
 
-const PIN_IDS = (hallOpen) => [
+const PIN_IDS = (hallOpen, meetingCombined) => [
   'hall1', 'hall2', 'hall3', 'vipSofa', 'prefunction',
-  'toiletUmum', 'vipLounge', 'interactiveArea', 'meetingRooms', 'coworking', 'ops',
-].map((id) => ({ id, hallOpen }))
+  'toiletUmum', 'vipLounge', 'interactiveArea',
+  ...(meetingCombined ? ['meetingAll'] : ['meetingA', 'meetingB']),
+  'coworking', 'ops',
+].map((id) => ({ id }))
 
 function Pin({ id }) {
   const z = ZONES[id]
   const mode = useStore((s) => s.mode)
   const hallOpen = useStore((s) => s.hallOpen)
-  const status = useStore((s) => zoneStatus(s, /^hall\d$/.test(id) && hallOpen ? 'fullHall' : id))
+  const meetingCombined = useStore((s) => s.meetingCombined)
+  const statusId = /^hall\d$/.test(id) && hallOpen ? 'fullHall'
+    : /^meeting[AB]$/.test(id) && meetingCombined ? 'meetingAll'
+    : id
+  const status = useStore((s) => zoneStatus(s, statusId))
   const focus = useStore((s) => s.focusZone)
-  const active = focus === id || (/^hall\d$/.test(id) && hallOpen && focus === 'fullHall')
+  const active = focus === id
+    || (/^hall\d$/.test(id) && hallOpen && focus === 'fullHall')
+    || (/^meeting[AB]$/.test(id) && meetingCombined && focus === 'meetingAll')
   if (mode === 'pov') return null
   return (
-    <Html position={z.pin} center zIndexRange={[40, 0]} style={{ transition: 'opacity .3s', opacity: mode === 'zone' && !active ? 0.55 : 1 }}>
+    <Html position={z.pin} center occlude={false} zIndexRange={[40, 0]} style={{ transition: 'opacity .3s', opacity: mode === 'zone' && !active ? 0.55 : 1 }}>
       <button
         onClick={() => flyToZone(id)}
         className={`group flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-100 shadow-lg backdrop-blur-md transition hover:scale-110 ${
@@ -79,7 +88,8 @@ function Pin({ id }) {
 
 export function Pins() {
   const hallOpen = useStore((s) => s.hallOpen)
-  return <>{PIN_IDS(hallOpen).map(({ id }) => <Pin key={id} id={id} />)}</>
+  const meetingCombined = useStore((s) => s.meetingCombined)
+  return <>{PIN_IDS(hallOpen, meetingCombined).map(({ id }) => <Pin key={id} id={id} />)}</>
 }
 
 export function HoverTooltip() {

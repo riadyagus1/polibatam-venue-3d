@@ -131,7 +131,7 @@ const hallZone = (n) => {
   const vt = VIDEOTRON_W[n - 1]
   return {
     id: `hall${n}`, name: `Hall ${n}`, short: `Hall ${n}`, kind: 'hall', hall: n,
-    rect: { x0, x1, z0: -12, z1: 12 }, pin: [cx, 5, 2], bookable: true,
+    rect: { x0, x1, z0: -12, z1: 12 }, pin: [cx, 7, 0], bookable: true,
     capacity: hallSeatCount(n), cam: view(cx, 0, 17, 21, 0), pov: povAt(cx, 10.5, cx, -10),
     desc: 'Ruang konvensi modular dengan panggung berkarpet biru, videotron LED, dan dinding peredam suara (WPC, wallpaper, padded).',
     facilities: ['Panggung modular + podium', `Videotron LED ${vt} m`, 'Sound system & speaker panggung', 'Movable partition kedap suara', 'Lantai vinyl motif marmer', 'Lampu cove tosca + downlight'],
@@ -157,7 +157,7 @@ export const ZONES = {
     facilities: ['Armchair abu-abu + bantal tosca', 'Meja kopi rangka hitam + top kayu', 'Jarak ke panggung ± 3 m'],
   },
   prefunction: {
-    id: 'prefunction', name: 'Prefunction Area & Gallery', short: 'Prefunction Area', kind: 'room',
+    id: 'prefunction', name: 'Corridor & Gallery', short: 'Corridor', kind: 'room',
     rect: { x0: -38, x1: 26, z0: 12, z1: 16 }, pin: [-4, 3.2, 14], bookable: true,
     capacity: 150, cam: { pos: [-6, 28, 42], target: [-6, 0, 12] }, pov: povAt(-19, 14, 10, 14),
     desc: 'Koridor panjang di sisi Hall dengan pintu kayu ukir Gate 1–5, panel kisi kayu & marmer, backdrop photo booth, dan pouf seating.',
@@ -184,8 +184,22 @@ export const ZONES = {
     desc: 'Area lounge interaktif di kolom kiri (menempel dinding vertikal luar dengan 2 pasang pintu dari Lobby/Void). Plafon oval, 2 meja bundar dengan pouf warna-warni, Interactive TV.',
     facilities: ['Plafon oval drop ceiling dengan lampu', '2 meja bundar + pouf tosca/mustard', 'Interactive TV berdiri', '2 pasang pintu ganda dari Lobby Void', 'Tanaman hias sudut'],
   },
-  meetingRooms: {
-    id: 'meetingRooms', name: 'Meeting Room 1 & 2', short: 'Meeting Rooms', kind: 'room',
+  meetingA: {
+    id: 'meetingA', name: 'Meeting Room 1', short: 'Meeting Rm 1', kind: 'room',
+    rect: { x0: -24, x1: -20, z0: 0, z1: 5 }, pin: [-22, 3.4, 2.5], bookable: true,
+    capacity: 10, cam: view(-22, 2.5, 12, 8), pov: povAt(-23, 2.5, -20, 2.5),
+    desc: 'Ruang rapat modular pertama (kolom kanan). Meja U-shape, kursi konferensi, layar TV presentasi. Dapat digabung dengan Meeting Room 2 melalui partisi lipat.',
+    facilities: ['Meja rapat U-shape putih', 'Kursi konferensi berpita tosca', 'Layar TV presentasi', 'Partisi lipat ke Meeting Room 2'],
+  },
+  meetingB: {
+    id: 'meetingB', name: 'Meeting Room 2', short: 'Meeting Rm 2', kind: 'room',
+    rect: { x0: -24, x1: -20, z0: 5, z1: 10 }, pin: [-22, 3.4, 7.5], bookable: true,
+    capacity: 10, cam: view(-22, 7.5, 12, 8), pov: povAt(-23, 7.5, -20, 7.5),
+    desc: 'Ruang rapat modular kedua (kolom kanan). Meja U-shape, kursi konferensi, layar TV presentasi. Dapat digabung dengan Meeting Room 1 melalui partisi lipat.',
+    facilities: ['Meja rapat U-shape putih', 'Kursi konferensi berpita tosca', 'Layar TV presentasi', 'Partisi lipat ke Meeting Room 1'],
+  },
+  meetingAll: {
+    id: 'meetingAll', name: 'Meeting Room 1 & 2', short: 'Meeting Rooms', kind: 'room',
     rect: { x0: -24, x1: -20, z0: 0, z1: 10 }, pin: [-22, 3.4, 5], bookable: true,
     capacity: 20, cam: view(-22, 5, 14, 10), pov: povAt(-23, 5, -20, 5),
     desc: '2 ruang rapat modular (kolom kanan, di bawah VIP Lounge) yang dipisahkan partisi lipat. Meja U-shape, kursi konferensi, layar TV presentasi.',
@@ -214,11 +228,12 @@ export const UNITS = [
   'BEM / Organisasi Mahasiswa', 'UPT / Unit Kerja', 'Eksternal / Umum',
 ]
 
-export function activeZoneIds(hallOpen) {
+export function activeZoneIds(hallOpen, meetingCombined = true) {
   return [
-    ...(hallOpen ? ['fullHall'] : ['hall1', 'hall2', 'hall3']),
+    'hall1', 'hall2', 'hall3',
     'vipSofa', 'prefunction',
-    'toiletUmum', 'vipLounge', 'interactiveArea', 'meetingRooms', 'coworking',
-    'ops',
+    'toiletUmum', 'vipLounge', 'interactiveArea',
+    ...(meetingCombined ? ['meetingAll'] : ['meetingA', 'meetingB']),
+    'coworking', 'ops',
   ]
 }

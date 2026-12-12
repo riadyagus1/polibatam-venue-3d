@@ -9,6 +9,7 @@ const R = (id) => ZONES[id].rect
 // Mini-map radar 2D: denah + posisi & arah pandang kamera real-time
 export default function Minimap() {
   const hallOpen = useStore((s) => s.hallOpen)
+  const meetingCombined = useStore((s) => s.meetingCombined)
   const focus = useStore((s) => s.focusZone)
   const mode = useStore((s) => s.mode)
   const arrow = useRef()
@@ -83,15 +84,15 @@ export default function Minimap() {
         {label(-22, -2.1, 'LOUNGE', 0.8)}
         {/* Meeting Room 1 (x=-24..-20, z=0..5) */}
         <rect x={-24} y={0} width={4} height={5}
-          fill={focus === 'meetingRooms' ? '#f59e0b' : '#0f766e'}
-          fillOpacity={focus === 'meetingRooms' ? 0.45 : 0.35}
+          fill={(focus === 'meetingA' || focus === 'meetingAll') ? '#f59e0b' : '#0f766e'}
+          fillOpacity={(focus === 'meetingA' || focus === 'meetingAll') ? 0.45 : 0.35}
           stroke="#5eead4" strokeOpacity={0.6} strokeWidth={0.25} />
         {/* Meeting Room 2 (x=-24..-20, z=5..10) */}
         <rect x={-24} y={5} width={4} height={5}
-          fill={focus === 'meetingRooms' ? '#f59e0b' : '#0f766e'}
-          fillOpacity={focus === 'meetingRooms' ? 0.45 : 0.35}
+          fill={(focus === 'meetingB' || focus === 'meetingAll') ? '#f59e0b' : '#0f766e'}
+          fillOpacity={(focus === 'meetingB' || focus === 'meetingAll') ? 0.45 : 0.35}
           stroke="#5eead4" strokeOpacity={0.6} strokeWidth={0.25} />
-        <line x1={-24} x2={-20} y1={5} y2={5} stroke="#f8fafc" strokeOpacity={0.5} strokeWidth={0.2} />
+        {!meetingCombined && <line x1={-24} x2={-20} y1={5} y2={5} stroke="#f8fafc" strokeOpacity={0.5} strokeWidth={0.2} />}
         {label(-22, 2.5, 'MTG 1', 0.75)}
         {label(-22, 7.5, 'MTG 2', 0.75)}
         {/* Common Coworking (x=-24..-20, z=10..12) */}

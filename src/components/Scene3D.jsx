@@ -55,6 +55,7 @@ export default function Scene3D() {
       dpr={[1, 1.75]}
       camera={{ position: OVERVIEW_CAM.pos, fov: 45, near: 0.1, far: 400 }}
       gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, powerPreference: 'high-performance' }}
+      onCreated={({ camera }) => { camera.lookAt(...OVERVIEW_CAM.target); camera.updateMatrixWorld(true) }}
     >
       <color attach="background" args={['#050b16']} />
       <fog attach="fog" args={['#050b16', 110, 260]} />
@@ -64,10 +65,10 @@ export default function Scene3D() {
         <ConventionHall />
         <SurroundingRooms />
         <ZoneLayer />
-        <Pins />
-        <HoverTooltip />
-        <InfoLabels />
       </Suspense>
+      <Pins />
+      <HoverTooltip />
+      <InfoLabels />
       <CameraController />
     </Canvas>
   )
