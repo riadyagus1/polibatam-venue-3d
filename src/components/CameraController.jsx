@@ -16,7 +16,6 @@ export default function CameraController() {
   const { camera } = useThree()
   const controls = useRef()
 
-  // isTransitioning — set true by useEffect on goal change, cleared in useFrame on arrival
   const isTransitioning = useRef(false)
   const targetPos    = useRef(new THREE.Vector3(...OVERVIEW_CAM.pos))
   const targetLookAt = useRef(new THREE.Vector3(...OVERVIEW_CAM.target))
@@ -26,7 +25,6 @@ export default function CameraController() {
     prevMode: 'overview',
     fov: 45,
     lastYaw: 0, lastPitch: 0,
-    povExiting: false,
   })
 
   // Set isTransitioning whenever the camera goal changes (zone fly / overview reset)
@@ -61,6 +59,7 @@ export default function CameraController() {
         if (ctrl) {
           ctrl.enableZoom    = false
           ctrl.enablePan     = false
+          ctrl.enableRotate  = true
           ctrl.maxPolarAngle = Math.PI
           ctrl.rotateSpeed   = -0.4
           ctrl.minDistance   = 0.01
@@ -106,22 +105,24 @@ export default function CameraController() {
     } else {
       // Restore settings on first frame after leaving POV
       if (s.prevMode === 'pov') {
-        s.prevMode    = state.mode
-        s.fov         = 45
-        s.povExiting  = true
+        s.prevMode = state.mode
+        s.fov      = 45
         camera.up.set(0, 1, 0)
         if (ctrl) {
+          // Move ctrl.target to the destination FIRST so camera→target >> minDistance,
+          // preventing OrbitControls from snapping the camera when minDistance is enforced
+          ctrl.target.copy(targetLookAt.current)
           ctrl.enableZoom    = true
           ctrl.enablePan     = true
+          ctrl.enableRotate  = true
           ctrl.maxPolarAngle = Math.PI / 2.05
           ctrl.rotateSpeed   = 1
-          ctrl.maxDistance   = 110
-          // Drain delta while minDistance is still 0.01 — prevents camera snap on restore
+          ctrl.minDistance   = 2
+          ctrl.maxDistance   = 85
+          // Drain stale sphericalDelta
           ctrl.enableDamping = false
           ctrl.update()
           ctrl.enableDamping = true
-          // Point ctrl at the destination target so OrbitControls is consistent
-          ctrl.target.copy(targetLookAt.current)
           isTransitioning.current = true
         }
       }
@@ -139,16 +140,17 @@ export default function CameraController() {
 
         _tmp.copy(targetPos.current)
         if (
-          camera.position.distanceTo(_tmp) < 0.05 &&
-          ctrl.target.distanceTo(targetLookAt.current) < 0.05
+          camera.position.distanceTo(_tmp) < 0.08 &&
+          ctrl.target.distanceTo(targetLookAt.current) < 0.08
         ) {
-          // Camera has arrived — stop lerp so user can rotate freely
+          // Camera has arrived — snap exactly and stop lerp so user can rotate freely
+          camera.position.copy(targetPos.current)
+          ctrl.target.copy(targetLookAt.current)
           isTransitioning.current = false
-          s.povExiting = false
-          if (ctrl.minDistance < 2) ctrl.minDistance = 2  // restore after POV exit fly-out
+          ctrl.update()
+        } else {
+          ctrl.update()
         }
-
-        ctrl.update()
       } else if (ctrl) {
         // Not transitioning — OrbitControls handles user rotation with no interference
         ctrl.update()
@@ -181,7 +183,7 @@ export default function CameraController() {
       dampingFactor={0.08}
       maxPolarAngle={Math.PI / 2.05}
       minDistance={2}
-      maxDistance={110}
+      maxDistance={85}
       target={INIT_TARGET}
     />
   )

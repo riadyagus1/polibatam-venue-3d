@@ -139,7 +139,7 @@ const hallZone = (n) => {
 }
 
 export const ZONES = {
-  hall1: { ...hallZone(1), pin: [-8, 8, 2] },
+  hall1: { ...hallZone(1), pin: [-13.33, 7, 0] },
   hall2: hallZone(2),
   hall3: hallZone(3),
   fullHall: {

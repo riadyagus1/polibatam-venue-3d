@@ -89,12 +89,12 @@ function Pin({ id }) {
 export function Pins() {
   const hallOpen = useStore((s) => s.hallOpen)
   const meetingCombined = useStore((s) => s.meetingCombined)
-  const [, forceUpdate] = useState(0)
+  const [ready, setReady] = useState(false)
   useEffect(() => {
-    const timer = setTimeout(() => forceUpdate((n) => n + 1), 100)
+    const timer = setTimeout(() => setReady(true), 100)
     return () => clearTimeout(timer)
   }, [])
-  return <>{PIN_IDS(hallOpen, meetingCombined).map(({ id }) => <Pin key={id} id={id} />)}</>
+  return <>{PIN_IDS(hallOpen, meetingCombined).map(({ id }) => <Pin key={`${id}-${ready}`} id={id} />)}</>
 }
 
 export function HoverTooltip() {
